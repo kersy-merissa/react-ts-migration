@@ -1,0 +1,95 @@
+
+> week10-global-state@0.0.0 typecheck
+> tsc --noEmit
+
+src/App.jsx(15,24): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/App.jsx(18,5): error TS2349: This expression is not callable.
+  Type 'never' has no call signatures.
+src/App.jsx(49,59): error TS2339: Property 'name' does not exist on type 'never'.
+src/App.jsx(94,37): error TS2339: Property 'email' does not exist on type 'never'.
+src/api/bookingApi.js(1,37): error TS7006: Parameter 'payload' implicitly has an 'any' type.
+src/app/store.js(32,5): error TS7034: Variable 'throttleTimer' implicitly has type 'any' in some locations where its type cannot be determined.
+src/app/store.js(34,7): error TS7005: Variable 'throttleTimer' implicitly has an 'any' type.
+src/context/AuthContext.jsx(6,32): error TS7031: Binding element 'children' implicitly has an 'any' type.
+src/context/AuthContext.jsx(10,30): error TS7006: Parameter 'name' implicitly has an 'any' type.
+src/context/AuthContext.jsx(10,36): error TS7006: Parameter 'email' implicitly has an 'any' type.
+src/context/AuthContext.jsx(11,15): error TS2353: Object literal may only specify known properties, and 'name' does not exist in type '(prevState: null) => null'.
+src/context/AuthContext.jsx(21,32): error TS2322: Type '{ user: null; login: (name: any, email: any) => void; logout: () => void; }' is not assignable to type 'null'.
+src/context/PreferencesContext.jsx(7,39): error TS7031: Binding element 'children' implicitly has an 'any' type.
+src/context/PreferencesContext.jsx(10,25): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/context/PreferencesContext.jsx(18,25): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/context/PreferencesContext.jsx(30,15): error TS7006: Parameter 'prev' implicitly has an 'any' type.
+src/context/PreferencesContext.jsx(34,18): error TS7006: Parameter 'prev' implicitly has an 'any' type.
+src/context/PreferencesContext.jsx(38,6): error TS7006: Parameter 'amountRwf' implicitly has an 'any' type.
+src/context/PreferencesContext.jsx(53,34): error TS2322: Type '{ theme: any; currency: any; toggleTheme: () => void; toggleCurrency: () => void; formatMoney: (amountRwf: any) => string; }' is not assignable to type 'null'.
+src/features/booking/CheckoutSection.jsx(25,30): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/booking/CheckoutSection.jsx(111,45): error TS2349: This expression is not callable.
+  Type 'never' has no call signatures.
+src/features/booking/CheckoutSection.jsx(126,39): error TS2345: Argument of type 'AsyncThunkAction<any, void, AsyncThunkConfig>' is not assignable to parameter of type 'UnknownAction'.
+src/features/booking/bookingSlice.js(8,15): error TS2339: Property 'itinerary' does not exist on type 'unknown'.
+src/features/booking/bookingSlice.js(8,26): error TS2339: Property 'booking' does not exist on type 'unknown'.
+src/features/booking/bookingSlice.js(66,9): error TS2322: Type '{}' is not assignable to type 'null'.
+src/features/booking/bookingSlice.js(74,31): error TS7006: Parameter 'state' implicitly has an 'any' type.
+src/features/budget/BudgetSection.jsx(26,25): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/budget/BudgetSection.jsx(66,42): error TS2349: This expression is not callable.
+  Type 'never' has no call signatures.
+src/features/budget/BudgetSection.jsx(70,42): error TS2349: This expression is not callable.
+  Type 'never' has no call signatures.
+src/features/budget/BudgetSection.jsx(79,14): error TS2349: This expression is not callable.
+  Type 'never' has no call signatures.
+src/features/budget/BudgetSection.jsx(108,27): error TS2349: This expression is not callable.
+  Type 'never' has no call signatures.
+src/features/budget/budgetSlice.js(20,35): error TS7006: Parameter 'state' implicitly has an 'any' type.
+src/features/budget/budgetSlice.js(23,22): error TS7006: Parameter 'sum' implicitly has an 'any' type.
+src/features/budget/budgetSlice.js(23,27): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/features/destinations/DestinationsSection.jsx(24,62): error TS7006: Parameter 'd' implicitly has an 'any' type.
+src/features/destinations/DestinationsSection.jsx(25,60): error TS7006: Parameter 'd' implicitly has an 'any' type.
+src/features/destinations/DestinationsSection.jsx(28,25): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/features/destinations/DestinationsSection.jsx(36,25): error TS7006: Parameter 'key' implicitly has an 'any' type.
+src/features/destinations/DestinationsSection.jsx(36,30): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/features/destinations/DestinationsSection.jsx(112,24): error TS7006: Parameter 'dest' implicitly has an 'any' type.
+src/features/destinations/DestinationsSection.jsx(128,18): error TS2349: This expression is not callable.
+  Type 'never' has no call signatures.
+src/features/destinations/DestinationsSection.jsx(141,28): error TS7006: Parameter 'd' implicitly has an 'any' type.
+src/features/destinations/DestinationsSection.jsx(156,30): error TS18047: 'selectEl' is possibly 'null'.
+src/features/destinations/DestinationsSection.jsx(156,39): error TS2339: Property 'value' does not exist on type 'Element'.
+src/features/itinerary/ItinerarySection.jsx(12,22): error TS7031: Binding element 'dayId' implicitly has an 'any' type.
+src/features/itinerary/ItinerarySection.jsx(12,29): error TS7031: Binding element 'allDays' implicitly has an 'any' type.
+src/features/itinerary/ItinerarySection.jsx(25,28): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/features/itinerary/ItinerarySection.jsx(25,34): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+src/features/itinerary/ItinerarySection.jsx(34,22): error TS2349: This expression is not callable.
+  Type 'never' has no call signatures.
+src/features/itinerary/ItinerarySection.jsx(80,33): error TS7006: Parameter 'd' implicitly has an 'any' type.
+src/features/itinerary/ItinerarySection.jsx(120,20): error TS7006: Parameter 'day' implicitly has an 'any' type.
+src/features/itinerary/itinerarySlice.js(15,31): error TS2345: Argument of type 'any' is not assignable to parameter of type 'never'.
+src/features/itinerary/itinerarySlice.js(17,7): error TS2322: Type '({ destinationId, title, costRwf, dayId }: any) => { payload: { id: string; destinationId: any; title: any; costRwf: number; dayId: any; note: string; createdAt: string; }; }' is not assignable to type '((...a: never[]) => Omit<PayloadAction<any, string, any, any>, "type">) & (({ destinationId, title, costRwf, dayId }: any) => { payload: { id: string; destinationId: any; title: any; costRwf: number; dayId: any; note: string; createdAt: string; }; })'.
+  Type '({ destinationId, title, costRwf, dayId }: any) => { payload: { id: string; destinationId: any; title: any; costRwf: number; dayId: any; note: string; createdAt: string; }; }' is not assignable to type '(...a: never[]) => Omit<PayloadAction<any, string, any, any>, "type">'.
+    Type '{ payload: { id: string; destinationId: any; title: any; costRwf: number; dayId: any; note: string; createdAt: string; }; }' is missing the following properties from type 'Omit<PayloadAction<any, string, any, any>, "type">': meta, error
+src/features/itinerary/itinerarySlice.js(32,59): error TS2339: Property 'id' does not exist on type 'never'.
+src/features/itinerary/itinerarySlice.js(36,52): error TS2339: Property 'id' does not exist on type 'never'.
+src/features/itinerary/itinerarySlice.js(37,24): error TS2339: Property 'note' does not exist on type 'never'.
+src/features/itinerary/itinerarySlice.js(41,52): error TS2339: Property 'id' does not exist on type 'never'.
+src/features/itinerary/itinerarySlice.js(42,24): error TS2339: Property 'dayId' does not exist on type 'never'.
+src/features/itinerary/itinerarySlice.js(46,54): error TS2339: Property 'id' does not exist on type 'never'.
+src/features/itinerary/itinerarySlice.js(49,13): error TS7005: Variable 'dayList' implicitly has an 'any[]' type.
+src/features/itinerary/itinerarySlice.js(49,56): error TS2339: Property 'dayId' does not exist on type 'never'.
+src/features/itinerary/itinerarySlice.js(49,74): error TS2339: Property 'dayId' does not exist on type 'never'.
+src/features/itinerary/itinerarySlice.js(55,59): error TS2339: Property 'id' does not exist on type 'never'.
+src/features/itinerary/itinerarySlice.js(55,74): error TS2339: Property 'id' does not exist on type 'never'.
+src/features/itinerary/itinerarySlice.js(56,59): error TS2339: Property 'id' does not exist on type 'never'.
+src/features/itinerary/itinerarySlice.js(81,37): error TS7006: Parameter 'state' implicitly has an 'any' type.
+src/features/itinerary/itinerarySlice.js(82,28): error TS7006: Parameter 'state' implicitly has an 'any' type.
+src/features/itinerary/itinerarySlice.js(86,45): error TS7006: Parameter 'a' implicitly has an 'any' type.
+src/main.jsx(14,21): error TS2345: Argument of type 'HTMLElement | null' is not assignable to parameter of type 'Container'.
+  Type 'null' is not assignable to type 'Container'.
+src/tests/state.test.js(21,7): error TS2345: Argument of type 'Readonly<{ days: string[]; activities: readonly never[]; }>' is not assignable to parameter of type '{ days: string[]; activities: never[]; }'.
+  Types of property 'activities' are incompatible.
+    The type 'readonly never[]' is 'readonly' and cannot be assigned to the mutable type 'never[]'.
+src/tests/state.test.js(45,42): error TS2339: Property 'id' does not exist on type 'never'.
+src/tests/state.test.js(47,32): error TS2339: Property 'title' does not exist on type 'never'.
+src/tests/state.test.js(55,36): error TS2339: Property 'id' does not exist on type 'never'.
+src/tests/state.test.js(57,32): error TS2339: Property 'dayId' does not exist on type 'never'.
+src/tests/state.test.js(65,36): error TS2339: Property 'id' does not exist on type 'never'.
+src/tests/state.test.js(67,32): error TS2339: Property 'note' does not exist on type 'never'.
