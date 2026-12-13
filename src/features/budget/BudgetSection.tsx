@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
+import { useState, type SubmitEvent } from "react";
+import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import {
   budgetUpdated,
   selectTotalBudget,
@@ -10,20 +10,20 @@ import {
 import { usePreferences } from "../../context/PreferencesContext";
 
 function BudgetSection() {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const { formatMoney } = usePreferences();
 
-  const totalBudget = useSelector(selectTotalBudget);
-  const spent = useSelector(selectTotalSpent);
-  const remaining = useSelector(selectRemainingBudget);
-  const isOverBudget = useSelector(selectIsOverBudget);
+  const totalBudget = useAppSelector(selectTotalBudget);
+  const spent = useAppSelector(selectTotalSpent);
+  const remaining = useAppSelector(selectRemainingBudget);
+  const isOverBudget = useAppSelector(selectIsOverBudget);
 
   const [draft, setDraft] = useState(String(totalBudget));
 
   const percentUsed =
     totalBudget > 0 ? Math.min(100, Math.round((spent / totalBudget) * 100)) : 0;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     dispatch(budgetUpdated(draft));
   };
