@@ -1,4 +1,9 @@
-export async function submitBooking(payload) {
+import type { Confirmation } from "../types";
+
+type Receipt = Pick<Confirmation, "reference" | "timestamp">;
+
+// Generic: whatever you send comes back with a reference and a timestamp
+export async function submitBooking<T extends object>(payload: T): Promise<Receipt & T> {
   if (!payload || typeof payload !== "object") {
     throw new TypeError("Invalid payload provided for booking submission.");
   }
