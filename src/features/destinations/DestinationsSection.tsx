@@ -1,10 +1,11 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, type MouseEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { useDispatch, useSelector } from "react-redux";
+import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import { fetchDestinations } from "../../api/destinationsApi";
 import { activityAdded, selectDays } from "../itinerary/itinerarySlice";
 import { usePreferences } from "../../context/PreferencesContext";
+import type { Destination } from "../../types";
 
 export default function DestinationsSection() {
   const [search, setSearch] = useState("");
@@ -12,8 +13,8 @@ export default function DestinationsSection() {
   const selectedRegion = searchParams.get("region") || "ALL";
   const selectedType = searchParams.get("type") || "ALL";
 
-  const dispatch = useDispatch();
-  const days = useSelector(selectDays);
+  const dispatch = useAppDispatch();
+  const days = useAppSelector(selectDays);
   const { formatMoney } = usePreferences();
 
   const { data = [], isLoading, isError, error } = useQuery({
@@ -33,11 +34,25 @@ export default function DestinationsSection() {
     });
   }, [data, search, selectedRegion, selectedType]);
 
-  const updateFilter = (key, value) => {
+  const updateFilter = (key: "region" | "type", value: string) => {
     const next = new URLSearchParams(searchParams);
     if (value === "ALL") next.delete(key);
     else next.set(key, value);
     setSearchParams(next);
+  };
+
+  const handleAdd = (e: MouseEvent<HTMLButtonElement>, dest: Destination) => {
+    const selectEl = e.currentTarget.previousElementSibling;
+    // Narrow from Element | null before reading .value
+    if (!(selectEl instanceof HTMLSelectElement)) return;
+    dispatch(
+      activityAdded({
+        destinationId: dest.id,
+        title: dest.name,
+        costRwf: dest.costRwf,
+        dayId: selectEl.value,
+      })
+    );
   };
 
   return (
@@ -146,17 +161,7 @@ export default function DestinationsSection() {
               </select>
               <button
                 type="button"
-                onClick={(e) => {
-                  const selectEl = e.currentTarget.previousElementSibling;
-                  dispatch(
-                    activityAdded({
-                      destinationId: dest.id,
-                      title: dest.name,
-                      costRwf: dest.costRwf,
-                      dayId: selectEl.value,
-                    })
-                  );
-                }}
+                onClick={(e) => handleAdd(e, dest)}
                 className="flex-1 rounded bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-700 focus:outline-2 focus:outline-offset-2 focus:outline-emerald-500"
               >
                 + Add to Trip
