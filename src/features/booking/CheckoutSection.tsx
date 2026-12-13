@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
+import { useState, type SubmitEvent } from "react";
+import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import {
   selectBooking,
   travellerDetailsSaved,
@@ -12,17 +12,17 @@ import { selectTotalSpent } from "../budget/budgetSlice";
 import { usePreferences } from "../../context/PreferencesContext";
 
 export default function CheckoutSection() {
-  const dispatch = useDispatch();
-  const booking = useSelector(selectBooking);
-  const activities = useSelector(selectAllActivities);
-  const totalSpent = useSelector(selectTotalSpent);
+  const dispatch = useAppDispatch();
+  const booking = useAppSelector(selectBooking);
+  const activities = useAppSelector(selectAllActivities);
+  const totalSpent = useAppSelector(selectTotalSpent);
   const { formatMoney } = usePreferences();
 
   const [fullName, setFullName] = useState(booking.traveller.fullName);
   const [email, setEmail] = useState(booking.traveller.email);
   const [phone, setPhone] = useState(booking.traveller.phone);
 
-  const handleStep1Submit = (e) => {
+  const handleStep1Submit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     dispatch(travellerDetailsSaved({ fullName, email, phone }));
   };
