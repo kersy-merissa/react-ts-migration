@@ -13,10 +13,27 @@ import {
   selectIsOverBudget,
 } from "../features/budget/budgetSlice";
 import { bookingSubmitted } from "../features/booking/bookingSlice";
+import type { Activity, ItineraryState } from "../types";
+
+// Utility type: give only the fields a test cares about
+function makeActivity(fields: Partial<Activity>): Activity {
+  return {
+    id: "1",
+    destinationId: "1",
+    title: "A",
+    costRwf: 0,
+    dayId: "Day 1",
+    note: "",
+    createdAt: "",
+    ...fields,
+  };
+}
 
 describe("Rwanda Explorer Trips - Redux Reducers & Selectors", () => {
   it("1. itinerary reducer does not mutate previous state", () => {
-    const prev = Object.freeze({ days: ["Day 1"], activities: Object.freeze([]) });
+    const prev: ItineraryState = { days: ["Day 1"], activities: [] };
+    Object.freeze(prev.activities);
+    Object.freeze(prev);
     const next = itineraryReducer(
       prev,
       activityAdded({ destinationId: "RWA", title: "Kigali Tour", costRwf: 50000 })
@@ -76,8 +93,8 @@ describe("Rwanda Explorer Trips - Redux Reducers & Selectors", () => {
       itinerary: {
         days: ["Day 1"],
         activities: [
-          { id: "1", costRwf: 70000, dayId: "Day 1" },
-          { id: "2", costRwf: 50000, dayId: "Day 1" },
+          makeActivity({ id: "1", costRwf: 70000 }),
+          makeActivity({ id: "2", costRwf: 50000 }),
         ],
       },
     };
@@ -91,8 +108,8 @@ describe("Rwanda Explorer Trips - Redux Reducers & Selectors", () => {
       itinerary: {
         days: ["Day 1", "Day 2"],
         activities: [
-          { id: "1", title: "A", dayId: "Day 1" },
-          { id: "2", title: "B", dayId: "Day 2" },
+          makeActivity({ id: "1", title: "A" }),
+          makeActivity({ id: "2", title: "B", dayId: "Day 2" }),
         ],
       },
     };
