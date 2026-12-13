@@ -8,8 +8,6 @@
     "types": ["vite/client"],
     "strict": true,
     "noEmit": true,
-    "allowJs": true,
-    "checkJs": true,
     "skipLibCheck": true
   },
   "include": ["src"]
