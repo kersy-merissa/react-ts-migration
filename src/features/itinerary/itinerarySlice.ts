@@ -1,7 +1,9 @@
-import { createSlice, createSelector, nanoid } from "@reduxjs/toolkit";
+import { createSlice, createSelector, nanoid, type PayloadAction } from "@reduxjs/toolkit";
 import { bookingSubmitted } from "../booking/bookingSlice";
+import { sessionEnded } from "../../app/actions";
+import type { Activity, ItineraryState, NewActivity, RootState } from "../../types";
 
-const initialState = {
+const initialState: ItineraryState = {
   days: ["Day 1", "Day 2", "Day 3"],
   activities: [],
 };
@@ -11,10 +13,10 @@ const itinerarySlice = createSlice({
   initialState,
   reducers: {
     activityAdded: {
-      reducer(state, action) {
+      reducer(state, action: PayloadAction<Activity>) {
         state.activities.push(action.payload);
       },
-      prepare({ destinationId, title, costRwf, dayId = "Day 1" }) {
+      prepare({ destinationId, title, costRwf, dayId = "Day 1" }: NewActivity) {
         return {
           payload: {
             id: nanoid(),
@@ -28,20 +30,20 @@ const itinerarySlice = createSlice({
         };
       },
     },
-    activityRemoved(state, action) {
+    activityRemoved(state, action: PayloadAction<string>) {
       state.activities = state.activities.filter((a) => a.id !== action.payload);
     },
-    activityNoteUpdated(state, action) {
+    activityNoteUpdated(state, action: PayloadAction<Pick<Activity, "id" | "note">>) {
       const { id, note } = action.payload;
       const found = state.activities.find((a) => a.id === id);
       if (found) found.note = note;
     },
-    activityMovedToDay(state, action) {
+    activityMovedToDay(state, action: PayloadAction<{ id: string; targetDayId: string }>) {
       const { id, targetDayId } = action.payload;
       const found = state.activities.find((a) => a.id === id);
       if (found) found.dayId = targetDayId;
     },
-    activityReordered(state, action) {
+    activityReordered(state, action: PayloadAction<{ id: string; direction: "up" | "down" }>) {
       const { id, direction } = action.payload;
       const current = state.activities.find((a) => a.id === id);
       if (!current) return;
@@ -66,7 +68,7 @@ const itinerarySlice = createSlice({
       .addCase(bookingSubmitted.fulfilled, (state) => {
         state.activities = [];
       })
-      .addCase("session/ended", () => initialState);
+      .addCase(sessionEnded, () => initialState);
   },
 });
 
@@ -78,11 +80,13 @@ export const {
   activityReordered,
 } = itinerarySlice.actions;
 
-export const selectAllActivities = (state) => state.itinerary.activities;
-export const selectDays = (state) => state.itinerary.days;
+type WithItinerary = Pick<RootState, "itinerary">;
+
+export const selectAllActivities = (state: WithItinerary) => state.itinerary.activities;
+export const selectDays = (state: WithItinerary) => state.itinerary.days;
 
 export const selectActivitiesForDay = createSelector(
-  [selectAllActivities, (_state, dayId) => dayId],
+  [selectAllActivities, (_state: WithItinerary, dayId: string) => dayId],
   (activities, dayId) => activities.filter((a) => a.dayId === dayId)
 );
 
