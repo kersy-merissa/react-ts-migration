@@ -1,0 +1,8 @@
+[
+  {"id":"kigali","name":"Kigali City Tour","region":"Kigali City","type":"Culture & Heritage","costRwf":50000},
+  {"id":"musanze","name":"Musanze Volcano Hike","region":"Northern","type":"Nature & Wildlife","costRwf":110000},
+  {"id":"rubavu","name":"Rubavu Lake Kivu Kayaking","region":"Western","type":"Adventure & Lakes","costRwf":45000},
+  {"id":"nyungwe","name":"Nyungwe Canopy Walk","region":"Western","type":"Nature & Wildlife","costRwf":80000},
+  {"id":"akagera","name":"Akagera Safari","region":"Eastern","type":"Nature & Wildlife","costRwf":120000},
+  {"id":"huye","name":"Huye Museum Visit","region":"Southern","type":"Culture & Heritage","costRwf":20000}
+]
