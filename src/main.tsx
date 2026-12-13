@@ -10,8 +10,10 @@ import App from "./App";
 import "./index.css";
 
 const queryClient = new QueryClient();
+const rootElement = document.getElementById("root");
+if (!rootElement) throw new Error("Root element #root not found");
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+ReactDOM.createRoot(rootElement).render(
   <React.StrictMode>
     <Provider store={store}>
       <QueryClientProvider client={queryClient}>

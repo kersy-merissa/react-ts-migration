@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type SubmitEvent } from "react";
 import { useAuth } from "./context/AuthContext";
 import { usePreferences } from "./context/PreferencesContext";
 import DestinationsSection from "./features/destinations/DestinationsSection";
@@ -12,7 +12,7 @@ export default function App() {
   const [nameInput, setNameInput] = useState("");
   const [emailInput, setEmailInput] = useState("");
 
-  const handleLogin = (e) => {
+  const handleLogin = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!nameInput.trim() || !emailInput.trim()) return;
     login(nameInput, emailInput);
