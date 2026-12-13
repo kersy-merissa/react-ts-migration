@@ -1,4 +1,4 @@
-import { useSelector, useDispatch } from "react-redux";
+import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import {
   selectDays,
   selectActivitiesForDay,
@@ -9,9 +9,14 @@ import {
 } from "./itinerarySlice";
 import { usePreferences } from "../../context/PreferencesContext";
 
-function DayColumn({ dayId, allDays }) {
-  const activities = useSelector((state) => selectActivitiesForDay(state, dayId));
-  const dispatch = useDispatch();
+interface DayColumnProps {
+  dayId: string;
+  allDays: string[];
+}
+
+function DayColumn({ dayId, allDays }: DayColumnProps) {
+  const activities = useAppSelector((state) => selectActivitiesForDay(state, dayId));
+  const dispatch = useAppDispatch();
   const { formatMoney } = usePreferences();
 
   return (
@@ -109,7 +114,7 @@ function DayColumn({ dayId, allDays }) {
 }
 
 export default function ItinerarySection() {
-  const days = useSelector(selectDays);
+  const days = useAppSelector(selectDays);
 
   return (
     <section aria-labelledby="itinerary-heading" className="space-y-4">
