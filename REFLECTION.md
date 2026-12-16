@@ -11,7 +11,7 @@ With `checkJs` on, TypeScript reported 76 errors in the working JavaScript (see 
 | Empty arrays were typed `never[]` | No checking of activity fields | Add the `Activity` interface |
 | `getState()` returned `unknown` | A wrong state name would go unnoticed | Type the async thunk with `RootState` |
 
-While converting, the checker also rejected the store's saved state type. Building the reducer with `combineReducers` fixed it.
+While converting, the checker also reported that `AppDispatch` was not exported from the store and that `throttleTimer` had an implicit `any` type. Exporting `AppDispatch` and typing the timer as `ReturnType<typeof setTimeout> | null` fixed both.
 
 Generics and utility types used: `submitBooking<T>`, `readPref<K>`, `Pick`, `Partial`.
 
