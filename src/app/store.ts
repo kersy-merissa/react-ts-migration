@@ -27,9 +27,9 @@ export const store = configureStore({
   },
   preloadedState: loadPersistedState(),
 });
+export type AppDispatch = typeof store.dispatch;
 
-// Throttled persistence (ibika nyuma ya 500ms)
-let throttleTimer = null;
+let throttleTimer: ReturnType<typeof setTimeout> | null = null;
 store.subscribe(() => {
   if (throttleTimer) return;
   throttleTimer = setTimeout(() => {
